@@ -1,0 +1,17 @@
+{
+  "types": {
+    "topic": "text",
+    "learning_goal": "text",
+    "status": "text",
+    "created": "date",
+    "last_grilled": "date",
+    "next_regrill": "date",
+    "confidence_self": "number",
+    "confidence_claude": "number",
+    "grill_count": "number",
+    "regrill_interval": "number",
+    "sources": "multitext",
+    "source_urls": "multitext",
+    "open_questions": "multitext"
+  }
+}

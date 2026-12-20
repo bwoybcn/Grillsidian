@@ -1,0 +1,44 @@
+# Notes due for a review from memory. Run /grillsidian:regrill to review the top one.
+filters:
+  and:
+    - file.inFolder("notes")
+    - 'status == "saved"'
+
+formulas:
+  days_overdue: 'if(next_regrill, (today() - date(next_regrill)).days, "")'
+
+properties:
+  note.next_regrill:
+    displayName: "Review on"
+  note.last_grilled:
+    displayName: "Last grilled"
+  note.grill_count:
+    displayName: "Times grilled"
+  formula.days_overdue:
+    displayName: "Days overdue"
+
+views:
+  - type: table
+    name: "Due for review"
+    filters:
+      and:
+        - 'next_regrill <= today()'
+    order:
+      - file.name
+      - next_regrill
+      - formula.days_overdue
+      - last_grilled
+      - grill_count
+    sort:
+      - property: next_regrill
+        direction: ASC
+  - type: table
+    name: "Coming up"
+    order:
+      - file.name
+      - next_regrill
+      - last_grilled
+      - grill_count
+    sort:
+      - property: next_regrill
+        direction: ASC

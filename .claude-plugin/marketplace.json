@@ -1,0 +1,14 @@
+{
+  "name": "grillsidian",
+  "description": "Grillsidian: learn by explaining. Every Obsidian note comes out of a grilling session, in your own words.",
+  "owner": {
+    "name": "Gary"
+  },
+  "plugins": [
+    {
+      "name": "grillsidian",
+      "source": "./plugins/grillsidian",
+      "description": "Grilling sessions that end in an Obsidian note written in your own words, with links, views and spaced reviews."
+    }
+  ]
+}

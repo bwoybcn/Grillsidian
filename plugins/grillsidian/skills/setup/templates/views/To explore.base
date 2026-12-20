@@ -1,0 +1,29 @@
+# Topics to explore: saved notes that mention concepts you haven't grilled yet.
+filters:
+  and:
+    - file.inFolder("notes")
+    - 'status == "saved"'
+    - '!open_questions.isEmpty()'
+
+formulas:
+  not_explored_yet: 'open_questions.filter(!value.asFile())'
+
+properties:
+  formula.not_explored_yet:
+    displayName: "Not explored yet"
+  note.open_questions:
+    displayName: "All topics to explore"
+  note.last_grilled:
+    displayName: "Last grilled"
+
+views:
+  - type: table
+    name: "To explore"
+    order:
+      - file.name
+      - formula.not_explored_yet
+      - open_questions
+      - last_grilled
+    sort:
+      - property: last_grilled
+        direction: DESC

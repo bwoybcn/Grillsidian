@@ -1,0 +1,22 @@
+# Sessions that haven't been saved yet. Run /grillsidian:grill <topic> to carry one on.
+filters:
+  and:
+    - file.inFolder("notes")
+    - 'status == "draft"'
+
+properties:
+  note.learning_goal:
+    displayName: "Wanted to learn"
+  file.mtime:
+    displayName: "Last changed"
+
+views:
+  - type: table
+    name: "Drafts"
+    order:
+      - file.name
+      - learning_goal
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC

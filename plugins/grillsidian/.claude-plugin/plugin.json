@@ -1,0 +1,9 @@
+{
+  "name": "grillsidian",
+  "version": "0.1.0",
+  "description": "Grilling sessions that end in an Obsidian note written in your own words, with links, views and spaced reviews.",
+  "author": {
+    "name": "Gary"
+  },
+  "keywords": ["obsidian", "learning", "notes", "feynman", "spaced-repetition"]
+}
